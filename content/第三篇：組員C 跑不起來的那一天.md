@@ -11,3 +11,6 @@ npx: command not found
 他的電腦沒有裝 nvm 和 npm。與其一個一個教他裝，我想把「我這邊能跑的環境」整包交給他。
 
 這一篇先記下問題，答案等我學會容器再補上。
+
+這是 Docker Build Cache 的測試紀錄。
+Docker Compose 即時更新測試成功！
