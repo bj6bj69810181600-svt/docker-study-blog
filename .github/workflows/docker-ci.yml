@@ -32,9 +32,9 @@ jobs:
       - name: Test website container
         run: |
           docker run -d --name site-test -p 127.0.0.1:8081:80 "$IMAGE:v3"
-          trap 'docker rm -f site-test' EXIT
+          trap 'docker logs site-test; docker rm -f site-test' EXIT
           docker exec site-test nginx -t
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8081/ -o /tmp/home.html
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 2 --connect-timeout 5 --max-time 10 http://127.0.0.1:8081/ -o /tmp/home.html
           grep -Fq '小雲的學習部落格' /tmp/home.html
           echo "Website test passed"
 
